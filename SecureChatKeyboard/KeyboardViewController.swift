@@ -8,85 +8,28 @@ final class KeyboardViewController: UIInputViewController {
     private var sessions: [KeyboardSession] = []
     private var selectedSessionID: String?
     private var lastPlaintext: String = ""
+    private var isAdvancedVisible = false
 
-    private lazy var rootStack: UIStackView = {
-        let stack = UIStackView()
-        stack.axis = .vertical
-        stack.spacing = 8
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        return stack
-    }()
+    private let scrollView = UIScrollView()
+    private let contentStack = UIStackView()
+    private let advancedStack = UIStackView()
 
-    private lazy var topRow: UIStackView = {
-        let row = UIStackView(arrangedSubviews: [titleLabel, UIView(), nextKeyboardButton])
-        row.axis = .horizontal
-        row.spacing = 8
-        row.alignment = .center
-        return row
-    }()
+    private let titleLabel = UILabel()
+    private let statusLabel = UILabel()
+    private let sessionButton = UIButton(type: .system)
+    private let passwordField = UITextField()
+    private let languageControl = UISegmentedControl(items: ["", ""])
 
-    private lazy var titleLabel: UILabel = {
-        let label = UILabel()
-        label.font = .systemFont(ofSize: 13, weight: .semibold)
-        label.numberOfLines = 1
-        return label
-    }()
+    private let plaintextView = UITextView()
+    private let ciphertextView = UITextView()
+    private let resultLabel = UILabel()
 
-    private lazy var statusLabel: UILabel = {
-        let label = UILabel()
-        label.font = .systemFont(ofSize: 12)
-        label.numberOfLines = 2
-        label.textColor = .secondaryLabel
-        return label
-    }()
-
-    private lazy var sessionButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.addTarget(self, action: #selector(chooseSessionTapped), for: .touchUpInside)
-        return button
-    }()
-
-    private lazy var languageControl: UISegmentedControl = {
-        let control = UISegmentedControl(items: ["", ""])
-        control.addTarget(self, action: #selector(languageChanged), for: .valueChanged)
-        return control
-    }()
-
-    private lazy var passwordField: UITextField = {
-        let field = UITextField()
-        field.borderStyle = .roundedRect
-        field.isSecureTextEntry = true
-        field.font = .systemFont(ofSize: 13)
-        field.autocorrectionType = .no
-        field.autocapitalizationType = .none
-        return field
-    }()
-
-    private lazy var plaintextView = makeTextView()
-    private lazy var ciphertextView = makeTextView()
-
-    private lazy var encryptInsertButton = makeButton(action: #selector(encryptInsertTapped))
-    private lazy var decryptClipboardButton = makeButton(action: #selector(decryptClipboardTapped))
-    private lazy var decryptInputButton = makeButton(action: #selector(decryptInputTapped))
-    private lazy var copyPlainButton = makeButton(action: #selector(copyPlainTapped))
-
-    private lazy var nextKeyboardButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.addTarget(self, action: #selector(nextKeyboardTapped), for: .touchUpInside)
-        return button
-    }()
-
-    private lazy var resultLabel: UILabel = {
-        let label = UILabel()
-        label.numberOfLines = 3
-        label.font = .systemFont(ofSize: 13)
-        label.layer.borderWidth = 1
-        label.layer.borderColor = UIColor.separator.cgColor
-        label.layer.cornerRadius = 8
-        label.textColor = .label
-        label.backgroundColor = .secondarySystemBackground
-        return label
-    }()
+    private let encryptInsertButton = UIButton(type: .system)
+    private let advancedToggleButton = UIButton(type: .system)
+    private let decryptClipboardButton = UIButton(type: .system)
+    private let decryptInputButton = UIButton(type: .system)
+    private let copyPlainButton = UIButton(type: .system)
+    private let nextKeyboardButton = UIButton(type: .system)
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -104,55 +47,147 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private func configureUI() {
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = UIColor(red: 0.95, green: 0.96, blue: 0.95, alpha: 1.0)
 
-        view.addSubview(rootStack)
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        contentStack.translatesAutoresizingMaskIntoConstraints = false
+        contentStack.axis = .vertical
+        contentStack.spacing = 8
+
+        titleLabel.font = .systemFont(ofSize: 13, weight: .semibold)
+        titleLabel.numberOfLines = 1
+
+        statusLabel.font = .systemFont(ofSize: 12)
+        statusLabel.numberOfLines = 3
+        statusLabel.textColor = .secondaryLabel
+
+        sessionButton.addTarget(self, action: #selector(chooseSessionTapped), for: .touchUpInside)
+
+        languageControl.addTarget(self, action: #selector(languageChanged), for: .valueChanged)
+
+        passwordField.borderStyle = .roundedRect
+        passwordField.isSecureTextEntry = true
+        passwordField.font = .systemFont(ofSize: 13)
+        passwordField.autocorrectionType = .no
+        passwordField.autocapitalizationType = .none
+
+        [plaintextView, ciphertextView].forEach {
+            $0.font = .systemFont(ofSize: 14)
+            $0.layer.borderWidth = 1
+            $0.layer.borderColor = UIColor.separator.cgColor
+            $0.layer.cornerRadius = 10
+            $0.backgroundColor = .white
+            $0.heightAnchor.constraint(greaterThanOrEqualToConstant: 68).isActive = true
+        }
+
+        resultLabel.numberOfLines = 3
+        resultLabel.font = .systemFont(ofSize: 12)
+        resultLabel.layer.borderWidth = 1
+        resultLabel.layer.borderColor = UIColor.separator.cgColor
+        resultLabel.layer.cornerRadius = 10
+        resultLabel.textColor = .label
+        resultLabel.backgroundColor = .secondarySystemBackground
+        resultLabel.setContentCompressionResistancePriority(.required, for: .vertical)
+
+        stylePrimaryButton(encryptInsertButton)
+        styleSecondaryButton(advancedToggleButton)
+        styleSecondaryButton(decryptClipboardButton)
+        styleSecondaryButton(decryptInputButton)
+        styleSecondaryButton(copyPlainButton)
+        styleSecondaryButton(nextKeyboardButton)
+        styleSecondaryButton(sessionButton)
+
+        encryptInsertButton.addTarget(self, action: #selector(encryptInsertTapped), for: .touchUpInside)
+        advancedToggleButton.addTarget(self, action: #selector(toggleAdvancedTapped), for: .touchUpInside)
+        decryptClipboardButton.addTarget(self, action: #selector(decryptClipboardTapped), for: .touchUpInside)
+        decryptInputButton.addTarget(self, action: #selector(decryptInputTapped), for: .touchUpInside)
+        copyPlainButton.addTarget(self, action: #selector(copyPlainTapped), for: .touchUpInside)
+        nextKeyboardButton.addTarget(self, action: #selector(nextKeyboardTapped), for: .touchUpInside)
+
+        let headerRow = UIStackView(arrangedSubviews: [titleLabel, UIView(), nextKeyboardButton])
+        headerRow.axis = .horizontal
+        headerRow.spacing = 8
+        headerRow.alignment = .center
+
+        let topCompactRow = UIStackView(arrangedSubviews: [sessionButton, languageControl])
+        topCompactRow.axis = .horizontal
+        topCompactRow.spacing = 8
+        topCompactRow.distribution = .fillEqually
+
+        let advancedButtonRow = UIStackView(arrangedSubviews: [decryptClipboardButton, decryptInputButton, copyPlainButton])
+        advancedButtonRow.axis = .horizontal
+        advancedButtonRow.spacing = 8
+        advancedButtonRow.distribution = .fillEqually
+
+        advancedStack.axis = .vertical
+        advancedStack.spacing = 8
+        advancedStack.addArrangedSubview(ciphertextView)
+        advancedStack.addArrangedSubview(advancedButtonRow)
+        advancedStack.addArrangedSubview(resultLabel)
+        advancedStack.isHidden = true
+
+        contentStack.addArrangedSubview(headerRow)
+        contentStack.addArrangedSubview(topCompactRow)
+        contentStack.addArrangedSubview(passwordField)
+        contentStack.addArrangedSubview(plaintextView)
+        contentStack.addArrangedSubview(encryptInsertButton)
+        contentStack.addArrangedSubview(advancedToggleButton)
+        contentStack.addArrangedSubview(advancedStack)
+        contentStack.addArrangedSubview(statusLabel)
+
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentStack)
+
         NSLayoutConstraint.activate([
-            rootStack.topAnchor.constraint(equalTo: view.topAnchor, constant: 8),
-            rootStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
-            rootStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8),
-            rootStack.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor, constant: -8),
-            plaintextView.heightAnchor.constraint(equalToConstant: 56),
-            ciphertextView.heightAnchor.constraint(equalToConstant: 56),
-            resultLabel.heightAnchor.constraint(greaterThanOrEqualToConstant: 44)
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor, constant: 6),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 6),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -6),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -6),
+
+            contentStack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
+            contentStack.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
+            contentStack.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
+            contentStack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
+            contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor)
         ])
-
-        let buttonRowA = UIStackView(arrangedSubviews: [encryptInsertButton, decryptClipboardButton])
-        buttonRowA.axis = .horizontal
-        buttonRowA.spacing = 8
-        buttonRowA.distribution = .fillEqually
-
-        let buttonRowB = UIStackView(arrangedSubviews: [decryptInputButton, copyPlainButton])
-        buttonRowB.axis = .horizontal
-        buttonRowB.spacing = 8
-        buttonRowB.distribution = .fillEqually
-
-        rootStack.addArrangedSubview(topRow)
-        rootStack.addArrangedSubview(sessionButton)
-        rootStack.addArrangedSubview(languageControl)
-        rootStack.addArrangedSubview(passwordField)
-        rootStack.addArrangedSubview(plaintextView)
-        rootStack.addArrangedSubview(buttonRowA)
-        rootStack.addArrangedSubview(ciphertextView)
-        rootStack.addArrangedSubview(buttonRowB)
-        rootStack.addArrangedSubview(resultLabel)
-        rootStack.addArrangedSubview(statusLabel)
 
         nextKeyboardButton.isHidden = !needsInputModeSwitchKey
     }
 
+    private func stylePrimaryButton(_ button: UIButton) {
+        var config = UIButton.Configuration.filled()
+        config.cornerStyle = .medium
+        config.baseBackgroundColor = UIColor(red: 0.17, green: 0.72, blue: 0.37, alpha: 1.0)
+        config.baseForegroundColor = .white
+        button.configuration = config
+    }
+
+    private func styleSecondaryButton(_ button: UIButton) {
+        var config = UIButton.Configuration.tinted()
+        config.cornerStyle = .medium
+        config.baseForegroundColor = UIColor(red: 0.10, green: 0.60, blue: 0.30, alpha: 1.0)
+        config.baseBackgroundColor = UIColor(red: 0.90, green: 0.97, blue: 0.91, alpha: 1.0)
+        button.configuration = config
+    }
+
+    private func setButtonTitle(_ button: UIButton, _ title: String) {
+        var config = button.configuration
+        config?.title = title
+        button.configuration = config
+        button.setTitle(title, for: .normal)
+    }
+
     private func applyLocalizedText() {
         titleLabel.text = localizer.text("SecureChat Keyboard")
-        sessionButton.setTitle(localizer.text("Choose Session"), for: .normal)
         passwordField.placeholder = localizer.text("Password")
-        plaintextView.text = plaintextView.text.isEmpty ? localizer.text("Plaintext") : plaintextView.text
-        ciphertextView.text = ciphertextView.text.isEmpty ? localizer.text("Ciphertext") : ciphertextView.text
 
-        encryptInsertButton.setTitle(localizer.text("Encrypt & Insert"), for: .normal)
-        decryptClipboardButton.setTitle(localizer.text("Decrypt Clipboard"), for: .normal)
-        decryptInputButton.setTitle(localizer.text("Decrypt Input"), for: .normal)
-        copyPlainButton.setTitle(localizer.text("Copy Plain"), for: .normal)
-        nextKeyboardButton.setTitle(localizer.text("Next Keyboard"), for: .normal)
+        setButtonTitle(sessionButton, localizer.text("Choose Session"))
+        setButtonTitle(encryptInsertButton, localizer.text("Encrypt & Insert"))
+        setButtonTitle(advancedToggleButton, isAdvancedVisible ? localizer.text("Hide Advanced") : localizer.text("Show Advanced"))
+        setButtonTitle(decryptClipboardButton, localizer.text("Decrypt Clipboard"))
+        setButtonTitle(decryptInputButton, localizer.text("Decrypt Input"))
+        setButtonTitle(copyPlainButton, localizer.text("Copy Plain"))
+        setButtonTitle(nextKeyboardButton, localizer.text("Next Keyboard"))
 
         languageControl.setTitle(localizer.text("中文"), forSegmentAt: 0)
         languageControl.setTitle(localizer.text("English"), forSegmentAt: 1)
@@ -191,22 +226,6 @@ final class KeyboardViewController: UIInputViewController {
 
         let stateLabel = session.isEnabled ? localizer.text("on") : localizer.text("off")
         statusLabel.text = localizer.format("Selected %@ [%@]", session.name, stateLabel)
-    }
-
-    private func makeTextView() -> UITextView {
-        let textView = UITextView()
-        textView.font = .systemFont(ofSize: 13)
-        textView.layer.borderWidth = 1
-        textView.layer.borderColor = UIColor.separator.cgColor
-        textView.layer.cornerRadius = 8
-        return textView
-    }
-
-    private func makeButton(action: Selector) -> UIButton {
-        let button = UIButton(type: .system)
-        button.addTarget(self, action: action, for: .touchUpInside)
-        button.titleLabel?.font = .systemFont(ofSize: 13, weight: .medium)
-        return button
     }
 
     private func handleCryptoError(_ error: KeyboardCryptoError) {
@@ -261,6 +280,12 @@ final class KeyboardViewController: UIInputViewController {
         present(sheet, animated: true)
     }
 
+    @objc private func toggleAdvancedTapped() {
+        isAdvancedVisible.toggle()
+        advancedStack.isHidden = !isAdvancedVisible
+        applyLocalizedText()
+    }
+
     @objc private func encryptInsertTapped() {
         guard let session = selectedSession else {
             statusLabel.text = localizer.text("No shared sessions found. Please create one in app first.")
@@ -268,7 +293,7 @@ final class KeyboardViewController: UIInputViewController {
         }
 
         let plaintext = plaintextView.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !plaintext.isEmpty, plaintext != localizer.text("Plaintext") else {
+        guard !plaintext.isEmpty else {
             statusLabel.text = localizer.text("Plaintext required.")
             return
         }
@@ -298,23 +323,28 @@ final class KeyboardViewController: UIInputViewController {
             return
         }
 
-        guard clipboard.hasPrefix(KeyboardMessenger.protocolPrefix) else {
+        guard let canonical = KeyboardMessenger.canonicalCiphertext(clipboard) else {
             statusLabel.text = localizer.text("Clipboard is not SecureChat ciphertext.")
             return
         }
 
-        ciphertextView.text = clipboard
-        decryptCiphertext(clipboard, fromClipboard: true)
+        ciphertextView.text = canonical
+        decryptCiphertext(canonical, fromClipboard: true)
     }
 
     @objc private func decryptInputTapped() {
         let message = ciphertextView.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !message.isEmpty, message != localizer.text("Ciphertext") else {
+        guard !message.isEmpty else {
             statusLabel.text = localizer.text("Ciphertext required.")
             return
         }
 
-        decryptCiphertext(message, fromClipboard: false)
+        guard let canonical = KeyboardMessenger.canonicalCiphertext(message) else {
+            statusLabel.text = localizer.text("Unsupported ciphertext format.")
+            return
+        }
+
+        decryptCiphertext(canonical, fromClipboard: false)
     }
 
     private func decryptCiphertext(_ message: String, fromClipboard: Bool) {

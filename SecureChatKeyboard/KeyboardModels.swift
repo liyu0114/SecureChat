@@ -115,6 +115,8 @@ final class KeyboardLocalizer {
         "Decrypt Clipboard": [.zhHans: "解密剪贴板", .en: "Decrypt Clipboard"],
         "Decrypt Input": [.zhHans: "解密输入", .en: "Decrypt Input"],
         "Copy Plain": [.zhHans: "复制明文", .en: "Copy Plain"],
+        "Show Advanced": [.zhHans: "更多操作", .en: "Show Advanced"],
+        "Hide Advanced": [.zhHans: "收起操作", .en: "Hide Advanced"],
         "Next Keyboard": [.zhHans: "切换键盘", .en: "Next Keyboard"],
         "No shared sessions found. Please create one in app first.": [.zhHans: "未发现共享会话，请先在主 App 创建会话。", .en: "No shared sessions found. Please create one in app first."],
         "Password required.": [.zhHans: "请输入口令。", .en: "Password required."],
@@ -171,6 +173,28 @@ enum KeyboardCryptoError: Error {
 
 final class KeyboardMessenger {
     static let protocolPrefix = "\u{00A7}WENC1:"
+
+    static func canonicalCiphertext(_ message: String) -> String? {
+        let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            return nil
+        }
+
+        if trimmed.hasPrefix(protocolPrefix) {
+            return trimmed
+        }
+
+        guard let markerRange = trimmed.range(of: "WENC1:") else {
+            return nil
+        }
+
+        let payload = String(trimmed[markerRange.upperBound...]).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !payload.isEmpty else {
+            return nil
+        }
+
+        return protocolPrefix + payload
+    }
 
     struct Payload: Codable {
         var v: Int
@@ -274,12 +298,11 @@ final class KeyboardMessenger {
         guard !trimmed.isEmpty else {
             throw KeyboardCryptoError.messageEmpty
         }
-
-        guard trimmed.hasPrefix(Self.protocolPrefix) else {
+        guard let canonical = Self.canonicalCiphertext(trimmed) else {
             throw KeyboardCryptoError.invalidPrefix
         }
 
-        let encoded = String(trimmed.dropFirst(Self.protocolPrefix.count))
+        let encoded = String(canonical.dropFirst(Self.protocolPrefix.count))
         guard let payloadData = Data(base64Encoded: encoded) else {
             throw KeyboardCryptoError.invalidPayload
         }

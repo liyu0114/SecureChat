@@ -81,4 +81,55 @@ struct SecureChatTests {
             #expect(error == .unsupportedVersion(2))
         }
     }
+
+    @Test("Session invite round-trip encode/decode")
+    func testSessionInviteRoundTrip() throws {
+        let invite = SessionInvite(
+            sessionID: "AB12CD34",
+            saltBase64: Data(repeating: 0x1F, count: 16).base64EncodedString(),
+            displayName: "Alice"
+        )
+
+        let code = try invite.encode()
+        let decoded = try SessionInvite.decode(code)
+
+        #expect(decoded.version == 1)
+        #expect(decoded.sessionID == "AB12CD34")
+        #expect(decoded.displayName == "Alice")
+        #expect(decoded.saltBase64 == invite.saltBase64)
+    }
+
+    @Test("Repository keeps latest 500 messages per session")
+    func testMessageLimitPerSession() throws {
+        let suiteName = "securechat.tests.\(UUID().uuidString)"
+        guard let defaults = UserDefaults(suiteName: suiteName) else {
+            Issue.record("Cannot create isolated defaults suite")
+            return
+        }
+        defaults.removePersistentDomain(forName: suiteName)
+
+        let repository = SessionRepository(defaults: defaults)
+        let sid = "AB12CD34"
+        let baseDate = Date(timeIntervalSince1970: 1_700_000_000)
+
+        for i in 0..<520 {
+            repository.appendMessage(
+                ConversationMessage(
+                    id: "msg-\(i)",
+                    sessionID: sid,
+                    direction: .outgoing,
+                    channel: .wechatManual,
+                    ciphertext: "$WENC1:test-\(i)",
+                    plaintext: "p-\(i)",
+                    timestamp: baseDate.addingTimeInterval(TimeInterval(i)),
+                    status: .sent
+                )
+            )
+        }
+
+        let messages = repository.loadMessages(sessionID: sid)
+        #expect(messages.count == 500)
+        #expect(messages.first?.id == "msg-20")
+        #expect(messages.last?.id == "msg-519")
+    }
 }
