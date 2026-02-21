@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		60B200090000000000000001 /* SecureChatKeyboard.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 60B200010000000000000001 /* SecureChatKeyboard.appex */; platformFilter = ios; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		601127212F480C5F00827D85 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,21 +25,51 @@
 			remoteGlobalIDString = 601127092F480C5E00827D85;
 			remoteInfo = SecureChat;
 		};
+		60B2000B0000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 601127022F480C5E00827D85 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 60B200040000000000000001;
+			remoteInfo = SecureChatKeyboard;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		60B200080000000000000001 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				60B200090000000000000001 /* SecureChatKeyboard.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		6011270A2F480C5E00827D85 /* SecureChat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SecureChat.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		601127202F480C5F00827D85 /* SecureChatTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SecureChatTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6011272A2F480C5F00827D85 /* SecureChatUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SecureChatUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		60B200010000000000000001 /* SecureChatKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SecureChatKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		601127322F480C5F00827D85 /* Exceptions for "SecureChat" folder in "SecureChat" target */ = {
+		60A1B0012F4829D500827D85 /* Exceptions for "SecureChat" folder in "SecureChat" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				SecureChat.entitlements,
+			);
+			target = 601127092F480C5E00827D85 /* SecureChat */;
+		};
+		60B200030000000000000001 /* Exceptions for "SecureChatKeyboard" folder in "SecureChatKeyboard" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 601127092F480C5E00827D85 /* SecureChat */;
+			target = 60B200040000000000000001 /* SecureChatKeyboard */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -43,7 +77,7 @@
 		6011270C2F480C5E00827D85 /* SecureChat */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				601127322F480C5F00827D85 /* Exceptions for "SecureChat" folder in "SecureChat" target */,
+				60A1B0012F4829D500827D85 /* Exceptions for "SecureChat" folder in "SecureChat" target */,
 			);
 			path = SecureChat;
 			sourceTree = "<group>";
@@ -56,6 +90,19 @@
 		6011272D2F480C5F00827D85 /* SecureChatUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = SecureChatUITests;
+			sourceTree = "<group>";
+		};
+		601127402F480CAD00827D85 /* README */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = README;
+			sourceTree = "<group>";
+		};
+		60B200020000000000000001 /* SecureChatKeyboard */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				60B200030000000000000001 /* Exceptions for "SecureChatKeyboard" folder in "SecureChatKeyboard" target */,
+			);
+			path = SecureChatKeyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -82,13 +129,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		60B200060000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		601127012F480C5E00827D85 = {
 			isa = PBXGroup;
 			children = (
+				601127402F480CAD00827D85 /* README */,
 				6011270C2F480C5E00827D85 /* SecureChat */,
+				60B200020000000000000001 /* SecureChatKeyboard */,
 				601127232F480C5F00827D85 /* SecureChatTests */,
 				6011272D2F480C5F00827D85 /* SecureChatUITests */,
 				6011270B2F480C5E00827D85 /* Products */,
@@ -99,6 +155,7 @@
 			isa = PBXGroup;
 			children = (
 				6011270A2F480C5E00827D85 /* SecureChat.app */,
+				60B200010000000000000001 /* SecureChatKeyboard.appex */,
 				601127202F480C5F00827D85 /* SecureChatTests.xctest */,
 				6011272A2F480C5F00827D85 /* SecureChatUITests.xctest */,
 			);
@@ -115,6 +172,7 @@
 				601127062F480C5E00827D85 /* Sources */,
 				601127072F480C5E00827D85 /* Frameworks */,
 				601127082F480C5E00827D85 /* Resources */,
+				60B200080000000000000001 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
@@ -176,6 +234,28 @@
 			productReference = 6011272A2F480C5F00827D85 /* SecureChatUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		60B200040000000000000001 /* SecureChatKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 60B2000C0000000000000001 /* Build configuration list for PBXNativeTarget "SecureChatKeyboard" */;
+			buildPhases = (
+				60B200050000000000000001 /* Sources */,
+				60B200060000000000000001 /* Frameworks */,
+				60B200070000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				60B200020000000000000001 /* SecureChatKeyboard */,
+			);
+			name = SecureChatKeyboard;
+			packageProductDependencies = (
+			);
+			productName = SecureChatKeyboard;
+			productReference = 60B200010000000000000001 /* SecureChatKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -186,9 +266,10 @@
 				LastSwiftUpdateCheck = 1620;
 				LastUpgradeCheck = 1620;
 				TargetAttributes = {
-					601127092F480C5E00827D85 = {
-						CreatedOnToolsVersion = 16.2;
-					};
+						601127092F480C5E00827D85 = {
+							CreatedOnToolsVersion = 16.2;
+							DevelopmentTeam = 98M6XYB2Y8;
+						};
 					6011271F2F480C5F00827D85 = {
 						CreatedOnToolsVersion = 16.2;
 						TestTargetID = 601127092F480C5E00827D85;
@@ -197,6 +278,10 @@
 						CreatedOnToolsVersion = 16.2;
 						TestTargetID = 601127092F480C5E00827D85;
 					};
+						60B200040000000000000001 = {
+							CreatedOnToolsVersion = 16.2;
+							DevelopmentTeam = 98M6XYB2Y8;
+						};
 				};
 			};
 			buildConfigurationList = 601127052F480C5E00827D85 /* Build configuration list for PBXProject "SecureChat" */;
@@ -214,6 +299,7 @@
 			projectRoot = "";
 			targets = (
 				601127092F480C5E00827D85 /* SecureChat */,
+				60B200040000000000000001 /* SecureChatKeyboard */,
 				6011271F2F480C5F00827D85 /* SecureChatTests */,
 				601127292F480C5F00827D85 /* SecureChatUITests */,
 			);
@@ -236,6 +322,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		601127282F480C5F00827D85 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60B200070000000000000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -266,6 +359,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		60B200050000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -279,21 +379,28 @@
 			target = 601127092F480C5E00827D85 /* SecureChat */;
 			targetProxy = 6011272B2F480C5F00827D85 /* PBXContainerItemProxy */;
 		};
+		60B2000A0000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 60B200040000000000000001 /* SecureChatKeyboard */;
+			targetProxy = 60B2000B0000000000000001 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		601127342F480C5F00827D85 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
+					ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+					ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+						"CODE_SIGN_IDENTITY[sdk=macosx*]" = "";
+						"CODE_SIGNING_ALLOWED[sdk=macosx*]" = NO;
+						"CODE_SIGNING_REQUIRED[sdk=macosx*]" = NO;
+						CODE_SIGN_STYLE = Automatic;
+						DEVELOPMENT_TEAM = 98M6XYB2Y8;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SecureChat/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -305,6 +412,9 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
+					SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -312,15 +422,18 @@
 		601127352F480C5F00827D85 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
+					ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+					ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+						CODE_SIGN_ENTITLEMENTS = SecureChat/SecureChat.entitlements;
+						"CODE_SIGN_IDENTITY[sdk=macosx*]" = "";
+						"CODE_SIGNING_ALLOWED[sdk=macosx*]" = NO;
+						"CODE_SIGNING_REQUIRED[sdk=macosx*]" = NO;
+						CODE_SIGN_STYLE = Automatic;
+						DEVELOPMENT_TEAM = 98M6XYB2Y8;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SecureChat/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -330,6 +443,60 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = liyuSoftware.SecureChat;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+					SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+			60B2000D0000000000000001 /* Debug */ = {
+				isa = XCBuildConfiguration;
+				buildSettings = {
+						APPLICATION_EXTENSION_API_ONLY = YES;
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = 98M6XYB2Y8;
+						GENERATE_INFOPLIST_FILE = NO;
+						INFOPLIST_FILE = SecureChatKeyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = liyuSoftware.SecureChat.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+			60B2000E0000000000000001 /* Release */ = {
+				isa = XCBuildConfiguration;
+				buildSettings = {
+						APPLICATION_EXTENSION_API_ONLY = YES;
+						CODE_SIGN_ENTITLEMENTS = SecureChatKeyboard/SecureChatKeyboard.entitlements;
+						CODE_SIGN_STYLE = Automatic;
+						CURRENT_PROJECT_VERSION = 1;
+						DEVELOPMENT_TEAM = 98M6XYB2Y8;
+						GENERATE_INFOPLIST_FILE = NO;
+						INFOPLIST_FILE = SecureChatKeyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = liyuSoftware.SecureChat.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -388,7 +555,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -445,7 +612,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -462,7 +629,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = liyuSoftware.SecureChatTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -480,7 +647,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = liyuSoftware.SecureChatTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -540,6 +707,15 @@
 			buildConfigurations = (
 				601127342F480C5F00827D85 /* Debug */,
 				601127352F480C5F00827D85 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		60B2000C0000000000000001 /* Build configuration list for PBXNativeTarget "SecureChatKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				60B2000D0000000000000001 /* Debug */,
+				60B2000E0000000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
